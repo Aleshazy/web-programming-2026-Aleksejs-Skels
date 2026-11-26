@@ -1,43 +1,33 @@
-﻿import type { Project } from '../types';
+﻿import { Link } from 'react-router';
+import type { Project } from '../types';
+import { categoryColors, statusColors } from '../projectStyles';
 
 interface ProjectCardProps {
   project: Project;
 }
 
-const categoryColors: Record<Project['category'], string> = {
-  Frontend: 'bg-[#e8f0fe] text-[#1a73e8]',
-  API: 'bg-[#e6f4ea] text-[#137333]',
-  JavaScript: 'bg-[#fef7e0] text-[#b06000]',
-  Other: 'bg-[#f1f3f8] text-muted',
-};
-
-const statusColors: Record<Project['status'], string> = {
-  active: 'bg-[#e6f4ea] text-[#137333]',
-  done: 'bg-[#f1f3f8] text-muted',
-};
-
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="project-card">
-      <div className="project-card-header">
-        <h3>{project.title}</h3>
-        <span className={`badge ${statusColors[project.status]}`}>
+    <article className="project-card rounded-2xl border border-line bg-white p-6 shadow-sm">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <h3 className="text-lg font-bold text-ink">{project.title}</h3>
+        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${statusColors[project.status]}`}>
           {project.status}
         </span>
       </div>
-      <p>{project.description}</p>
-      <div className="project-card-footer">
-        <span className={`badge ${categoryColors[project.category]}`}>
+      <p className="mb-4 text-sm text-muted">{project.description}</p>
+      <div className="mb-4 flex items-center justify-between">
+        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${categoryColors[project.category]}`}>
           {project.category}
         </span>
-        <span>{project.dueDate}</span>
+        <span className="text-xs text-muted">{project.dueDate}</span>
       </div>
-      <div className="progress-bar">
-        <div
-          className="progress-bar-fill"
-          style={{ width: `${project.progress}%` }}
-        />
+      <div className="mb-4 h-2 overflow-hidden rounded-full bg-[#eceef4]">
+        <div className="h-full rounded-full bg-primary" style={{ width: `${project.progress}%` }} />
       </div>
+      <Link to={`/projects/${project.id}`} className="inline-block text-sm font-bold text-primary hover:underline">
+        Open project &rarr;
+      </Link>
     </article>
   );
 }

@@ -29,6 +29,13 @@ function App({ projects, deadlines, weather, onRetryProjects, onRetryDeadlines }
 
   const combinedProjects = withLocalProjects(projects, localProjects);
 
+  const activeCount =
+    combinedProjects.status === 'success'
+      ? combinedProjects.data.filter((p) => p.status === 'active').length
+      : combinedProjects.status === 'loading'
+      ? '…'
+      : '–';
+
   function handleAddProject(project: Project): void {
     setLocalProjects([...localProjects, project]);
   }
@@ -40,11 +47,10 @@ function App({ projects, deadlines, weather, onRetryProjects, onRetryDeadlines }
           index
           element={
             <DashboardPage
-              projects={combinedProjects}
               deadlines={deadlines}
               weather={weather}
-              onRetryProjects={onRetryProjects}
               onRetryDeadlines={onRetryDeadlines}
+              activeCount={String(activeCount)}
             />
           }
         />

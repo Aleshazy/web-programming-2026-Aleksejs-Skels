@@ -1,4 +1,5 @@
-﻿import type { LoadState, Project } from '../types';
+﻿import ProjectSection from '../components/ProjectSection';
+import type { LoadState, Project } from '../types';
 
 interface ProjectsPageProps {
   projects: LoadState<Project[]>;
@@ -7,8 +8,15 @@ interface ProjectsPageProps {
   disabled: boolean;
 }
 
-function ProjectsPage({ projects }: ProjectsPageProps) {
-  return <h1>Projects — {projects.status}</h1>;
+function ProjectsPage({ projects, onRetry, onAdd, disabled }: ProjectsPageProps) {
+  return (
+    <ProjectSection
+      projects={projects}
+      onRetry={onRetry}
+      onAdd={onAdd}
+      disabled={disabled}
+    />
+  );
 }
 
 export default ProjectsPage;
